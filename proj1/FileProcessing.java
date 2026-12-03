@@ -7,6 +7,7 @@ import java.io.*;
 import java.util.*;
 
 public class FileProcessing {
+    // This method parses the individual lines and adds Msg objects to the Queue
     public Msg parseLine(String line, int lineNum) {
         try (Scanner lineScanner = new Scanner(line)) {
             int time = lineScanner.nextInt();
@@ -39,10 +40,12 @@ public class FileProcessing {
         }
     }
 
+    // Main method for reading the formatted file and converting it into a LinkedListPriorityQueue
     public PriorityQueue<Msg> readFileAndConvert(String filename) throws Exception {
         try (Scanner file = new Scanner(new File(filename))) {
             PriorityQueue<Msg> pQueue = new LinkedListPriorityQueue<Msg>();
 
+            // Separates the file into its respective lines to parse each object
             while (file.hasNextLine()) {
                 String line = file.nextLine();
                 // Check if there's a blank line

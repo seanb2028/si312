@@ -1,5 +1,6 @@
 /**
  * Author: Sean Beckford
+ * This class serves as the implementation for the simulation itself.
  */
 import java.io.*;
 import java.util.*;
@@ -13,6 +14,7 @@ public class Simulation {
         this.currentTime = 1;
     }
 
+    // Formats time into desired format
     public String formattedTime(int time) {
         return String.format("%03d: ", time); // This formats an integer with zero-padding to a min width of 3 digits
     }
@@ -25,6 +27,7 @@ public class Simulation {
         currentTime = time;
     }
 
+    // Main method for running the entire simulation in the terminal
     public void runSimulation(boolean cOption) {
         System.out.println("Simulation");
         
@@ -44,6 +47,7 @@ public class Simulation {
                 lastTime = m.getTime();
                 currentTime = m.getTime() + 1;
             }
+            // If two events land on the same time
             else {
                 System.out.print(m.toString());
             }

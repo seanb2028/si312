@@ -1,5 +1,5 @@
 /**
- * This class is the struct for the Msg object that will 
+ * This class is the class for the Msg object that will 
  * be used for the Queue.
  * Author: Sean Beckford
  */
@@ -28,6 +28,7 @@ public class Msg implements Comparable<Msg> {
         return "[" + message + "]";
     }
 
+    // Comparision based off of time, then in line order (in respect to the file)
     @Override
     public int compareTo(Msg other) {
         int timeComparison = Integer.compare(this.time, other.time);
@@ -37,6 +38,7 @@ public class Msg implements Comparable<Msg> {
         return timeComparison;
     }
 
+    // This is our base that we will use for the children Msg objects
     public Msg getNext() {
         return null;
     }

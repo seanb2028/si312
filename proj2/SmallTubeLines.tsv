@@ -1,0 +1,8 @@
+Tube Line	From Station	To Station
+Bakerloo	Baker Street	Regents Park
+Bakerloo	Marylebone	Baker Street
+Bakerloo	Regents Park	Oxford Circus
+Central	Oxford Circus	Bond Street
+Central	Tottenham Court Road	Oxford Circus
+Elizabeth	Tottenham Court Road	Bond Street
+Jubilee	Baker Street	Bond Street

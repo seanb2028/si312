@@ -1,5 +1,6 @@
 /**
  * Author: Sean Beckford
+ * This class is a variant of the original Msg class and adds countdown functionality.
  */
 
 public class CountdownMsg extends RepeatingMsg {
@@ -12,11 +13,13 @@ public class CountdownMsg extends RepeatingMsg {
 
     public int getCountdown() { return countdown; }
 
+    // Our new modified toString to fit the format
     @Override
     public String toString() {
         return "[" + countdown + " : " + this.getMessage() + "]";
     }
 
+    // This serves as the bridge method to add a modified CountdownMsg to the queue
     @Override 
     public Msg getNext() {
         if (this.countdown == 1) {
@@ -27,7 +30,7 @@ public class CountdownMsg extends RepeatingMsg {
             this.getTime() + this.getInterval(),
             this.getEvent(),
             this.getInterval(),
-            this.countdown - 1,
+            this.countdown - 1, // To keep track of where we are in the countdown when we readd another CountdownMsg object
             this.getMessage(),
             this.getLineNumber()
         );
