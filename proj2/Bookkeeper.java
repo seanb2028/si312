@@ -1,4 +1,3 @@
-
 public class Bookkeeper {
   private Graph G = null;
   public int[] par;

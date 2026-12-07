@@ -6,44 +6,21 @@ import java.util.*;
 import java.io.*;
 
 public class TTDriver {
-    private StationNameDirectory dir = new StationNameDirectory();
+    private StationDirectory dir = new StationDirectory();
     private ArrayList<Line> lines = new ArrayList<>();
+    private Graph graph = new AdjacencyListGraph();
+    private DataSetup data = new DataSetup(dir, lines, graph);
 
-    // Reads and adds the Stations in the file to our Station List
-    public void readStationData(String filename) throws Exception {
-        try (Scanner sc = new Scanner(new File(filename))) {
-            int index = 0;
-            boolean headerRead = false;
-            while (sc.hasNextLine()) {
-                // Skip the header
-                if (!headerRead) {
-                    sc.nextLine();
-                    headerRead = true;
-                    continue;
-                }
-                dir.add(Station.parseStationData(sc.nextLine(), index));
-                index++;
-            }
-        } catch (FileNotFoundException e) {
-            throw new FileNotFoundException("Could not find the file '" + filename + "'.");
-        }
+    public void loadData(String stationsFile, String linesFile) throws Exception {
+        data.loadAll(stationsFile, linesFile);
     }
 
-    // Reads and adds the Lines in the file to our Line List
-    public void readLineData(String filename) {
-        try (Scanner sc = new Scanner(new File(filename))) {
-            boolean headerRead = false;
-            while (sc.hasNextLine()) {
-                // Skip the header
-                if (!headerRead) {
-                    sc.nextLine();
-                    headerRead = true;
-                    continue;
-                }
-                lines.add(Line.parseLineData(sc.nextLine()));
-            }
-        } catch (FileNotFoundException f) {
-            System.err.println("Could not find the file '" + filename + "'.");
+    public void printWeight(String sta1, String sta2) throws InvalidArgumentException {
+        double weight = graph.getEdge(dir.getIndex(sta1), dir.getIndex(sta2));
+        if (weight != 0) {
+            System.out.println(String.format("%.2f", weight));
+        } else {
+            System.out.println("no edge");
         }
     }
     
@@ -53,7 +30,7 @@ public class TTDriver {
     }
 
     // Finds and prints the station corresponding to the index
-    public void printStation(int index) throws InvalidArgumentException { 
-        System.out.println(dir.getItem(index));
+    public void printStation(int index) throws IndexOutOfBoundsException { 
+        System.out.println(dir.getStationName(index));
     }
 }

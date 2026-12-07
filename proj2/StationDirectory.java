@@ -5,7 +5,7 @@
  */
 import java.util.*;
 
-public class StationNameDirectory {
+public class StationDirectory {
     private IndexedList<Station> I = new IndexedList<>();
     private Map<String, Integer> H = new HashMap<>();
     
@@ -19,6 +19,8 @@ public class StationNameDirectory {
         }
     }
 
+    public Station getStation(int index) { return I.get(index); }
+
     // Returns the index of the item (Using HashMap)
     public int getIndex(String stationName) throws InvalidArgumentException {
         Integer index = H.get(stationName);
@@ -28,8 +30,8 @@ public class StationNameDirectory {
         throw new InvalidArgumentException("No vertex with name '" + stationName + "'");
     }
 
-    // Returns the item from the index (Using ArrayList)
-    public String getItem(int index) throws IndexOutOfBoundsException {
+    // Returns the station name from the index (Using ArrayList)
+    public String getStationName(int index) throws IndexOutOfBoundsException {
         try {
             return I.get(index).getName();
         } catch (IndexOutOfBoundsException e ) {

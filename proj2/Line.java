@@ -12,14 +12,13 @@ public class Line {
         this.toStation = toStation;    
     }
 
+    // Getters
+    public String getFromStation() { return fromStation; }
+    public String getToStation() { return toStation; }
+
     // Parses the individual line in the file (individual Line obj)
-    public static Line parseLineData(String line) {
+    public static Line parseLineData(String line) throws Exception {
         String[] data = line.split("\t");
-        try {
-            return new Line(data[0], data[1], data[2]);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-        }
-        return null;
+        return new Line(data[0], data[1], data[2]);
     }
 }
