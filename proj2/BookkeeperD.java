@@ -1,7 +1,6 @@
 import java.util.Comparator;
 
-public class BookkeeperD extends Bookkeeper
-                         implements Comparator<Integer> {
+public class BookkeeperD extends Bookkeeper implements Comparator<Integer> {
   public final double infty = Double.POSITIVE_INFINITY;
   public double[] distance;
   

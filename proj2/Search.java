@@ -1,5 +1,4 @@
 public class Search {
-
   public static void dijkstraV1(Graph G, int start, BookkeeperD B) {
     // priority queue of vert's that've been found but not yet processed
     PriorityQueueAug<Integer> Q = new LinkedListPriorityQueueAug<Integer>(B);
